@@ -1,0 +1,597 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cabinet-void: #0d0f0e;
+  --color-cabinet-base: #1b2022;
+  --color-cabinet-panel: #22272a;
+  --color-cabinet-bezel: #181c1f;
+  --color-cabinet-border: #3a4146;
+  --color-cabinet-border-hi: #555e64;
+  --color-cabinet-ink: #e9e4d3;
+  --color-cabinet-muted: #a1a49a;
+  --color-lcd-bg: #081511;
+  --color-lcd-ink: #5cf2b9;
+  --color-accent-brass: #d4a64a;
+  --color-accent-amber: #f59e0b;
+  --color-status-safe: #10b981;
+  --color-status-warn: #f59e0b;
+  --color-status-fault: #dc2626;
+  --font-display: "DIN Alternate", "Bahnschrift", "Barlow Condensed", "Arial Narrow", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Segoe UI", "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", "SFMono-Regular", "Consolas", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #0e100f;
+    background-image:
+      radial-gradient(circle at 25% 15%, rgba(212, 166, 74, 0.04) 0%, transparent 45%),
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.012) 0px,
+        rgba(255, 255, 255, 0.012) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+    color: #e9e4d3;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    color-scheme: dark;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+/* Authentic 1970s–80s hammered charcoal-olive steel control enclosure */
+.cabinet-enclosure {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.045) 0%, transparent 32%),
+    radial-gradient(circle at 82% 85%, rgba(0, 0, 0, 0.4) 0%, transparent 40%),
+    repeating-radial-gradient(
+      circle at 0 0,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(0, 0, 0, 0.028) 2px,
+      rgba(255, 255, 255, 0.008) 4px
+    ),
+    linear-gradient(160deg, #2d3336 0%, #22272a 48%, #191d20 100%);
+  border: 2px solid #4a5256;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.72),
+    0 0 0 5px #0b0d0c,
+    0 0 0 7px #3b4246,
+    0 24px 55px rgba(0, 0, 0, 0.78);
+}
+
+/* Rubber weatherproof gasket seam inside cabinet rim */
+.cabinet-gasket {
+  border: 1.5px solid #0b0d0c;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    inset 0 3px 12px rgba(0, 0, 0, 0.65);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.015) 0%, rgba(0, 0, 0, 0.18) 100%),
+    #1f2427;
+}
+
+/* Riveted brushed-brass / anodized-steel engraved nameplate */
+.nameplate-metal {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(180deg, #323739 0%, #1b1f21 48%, #141719 100%);
+  border: 1.5px solid #8a7340;
+  box-shadow:
+    inset 0 1px 0 rgba(244, 219, 152, 0.3),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.6),
+    0 3px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* Embossed retro plastic Dymo label strip */
+.dymo-label {
+  background: linear-gradient(180deg, #1b1e20 0%, #0d0f10 100%);
+  border: 1px solid #3c4145;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 1px 2px rgba(0, 0, 0, 0.6);
+  letter-spacing: 0.09em;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.85);
+}
+
+.panel-recess {
+  background: linear-gradient(180deg, #131719 0%, #181c1f 100%);
+  border: 1px solid #333a3e;
+  box-shadow:
+    inset 0 3px 8px rgba(0, 0, 0, 0.72),
+    0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.panel-plate {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.008) 0px,
+      rgba(255, 255, 255, 0.008) 2px,
+      transparent 2px,
+      transparent 5px
+    ),
+    linear-gradient(180deg, #272d30 0%, #1f2427 100%);
+  border: 1px solid #41494e;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+    0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* Recessed vintage green-phosphor VFD digital window with curved glass reflection */
+.lcd-screen {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(92, 242, 185, 0.11) 0%, transparent 62%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.28) 0px,
+      rgba(0, 0, 0, 0.28) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    #05120e;
+  border: 2px solid #2b3834;
+  box-shadow:
+    inset 0 4px 12px rgba(0, 0, 0, 0.92),
+    inset 0 0 18px rgba(92, 242, 185, 0.08),
+    inset 0 0 0 1px rgba(92, 242, 185, 0.16),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.lcd-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.015) 36%, transparent 40%);
+}
+
+.lcd-screen-off {
+  position: relative;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.18) 0px,
+      rgba(0, 0, 0, 0.18) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    #0c0f0e;
+  border: 2px solid #232927;
+  box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.92);
+}
+
+/* Premium deep curved-glass vintage CRT oscilloscope / blueprint housing */
+.crt-bezel {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #1b1f22 0%, #0d1011 100%);
+  border: 3px solid #444c51;
+  box-shadow:
+    inset 0 0 0 2px #070909,
+    inset 0 10px 26px rgba(0, 0, 0, 0.92),
+    0 1px 0 rgba(255, 255, 255, 0.12),
+    0 4px 14px rgba(0, 0, 0, 0.65);
+}
+
+/* Subtle phosphor scanlines & curved glass corner vignette over CRT displays */
+.crt-screen-overlay {
+  position: relative;
+  overflow: hidden;
+}
+
+.crt-screen-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.16) 0px,
+      rgba(0, 0, 0, 0.16) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(ellipse at center, transparent 58%, rgba(0, 0, 0, 0.52) 100%);
+}
+
+.crt-screen-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(132deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.01) 28%, transparent 32%);
+}
+
+.crt-screen-active {
+  animation: crtPowerOn 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes crtPowerOn {
+  0% {
+    filter: brightness(2.2) contrast(1.4);
+    transform: scaleY(0.08) scaleX(1.04);
+  }
+  42% {
+    filter: brightness(1.45) contrast(1.15);
+    transform: scaleY(1.02) scaleX(1);
+  }
+  100% {
+    filter: brightness(1) contrast(1);
+    transform: scaleY(1) scaleX(1);
+  }
+}
+
+@keyframes crtSweepBar {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.22;
+  }
+  88% {
+    opacity: 0.18;
+  }
+  100% {
+    transform: translateY(320px);
+    opacity: 0;
+  }
+}
+
+.crt-refresh-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 22px;
+  top: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(180deg, transparent 0%, rgba(92, 242, 185, 0.16) 50%, transparent 100%);
+  animation: crtSweepBar 5.5s linear infinite;
+}
+
+/* Alive pilot lamp glow & annunciator animations */
+@keyframes lampBreathe {
+  0%, 100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.14);
+  }
+}
+
+@keyframes faultStrobe {
+  0%, 100% {
+    filter: brightness(1);
+    box-shadow: 0 0 18px rgba(239, 68, 68, 0.95), 0 0 8px rgba(252, 165, 165, 0.85), inset 0 -2px 4px rgba(0, 0, 0, 0.45);
+  }
+  50% {
+    filter: brightness(1.3);
+    box-shadow: 0 0 28px rgba(239, 68, 68, 1), 0 0 12px rgba(254, 202, 202, 0.95), inset 0 -2px 4px rgba(0, 0, 0, 0.35);
+  }
+}
+
+@keyframes hazardMarch {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 28px 0;
+  }
+}
+
+@keyframes startReadyPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45), 0 2px 4px rgba(0, 0, 0, 0.75);
+  }
+  50% {
+    box-shadow: 0 0 12px 2px rgba(16, 185, 129, 0.55), 0 2px 4px rgba(0, 0, 0, 0.75);
+  }
+}
+
+@keyframes shaftSpinDash {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+.lamp-breathe {
+  animation: lampBreathe 3.2s ease-in-out infinite;
+}
+
+.lamp-fault-pulse {
+  animation: faultStrobe 1.15s ease-in-out infinite;
+}
+
+.start-ready-pulse {
+  animation: startReadyPulse 2s ease-in-out infinite;
+}
+
+.shaft-spin-arrow {
+  stroke-dasharray: 4 3;
+  animation: shaftSpinDash 0.8s linear infinite;
+}
+
+.lcd-power-in {
+  animation: lcdFlickerIn 280ms ease-out;
+}
+
+@keyframes lcdFlickerIn {
+  0% { opacity: 0.25; }
+  35% { opacity: 0.95; }
+  55% { opacity: 0.65; }
+  100% { opacity: 1; }
+}
+
+/* Tactile industrial hazard stripe strictly for breaker collar / overload interlock */
+.hazard-stripe {
+  background: repeating-linear-gradient(
+    -45deg,
+    #d99b1e 0px,
+    #d99b1e 7px,
+    #141718 7px,
+    #141718 14px
+  );
+  background-size: 28px 28px;
+}
+
+.hazard-stripe-active {
+  animation: hazardMarch 1.4s linear infinite;
+}
+
+/* Stamped cabinet ventilation louvers */
+.vent-louver {
+  height: 5px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #090b0c 0%, #1a1f22 65%, #3d4449 100%);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.9);
+}
+
+/* Chrome bezel for vintage jewel pilot lamps */
+.pilot-chrome {
+  background: conic-gradient(from 135deg, #d7dce0, #69737a, #f1f5f9, #4a5258, #c7ced3, #5c656c, #d7dce0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+/* Vintage bakelite analog slider */
+input[type="range"].scada-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 7px;
+  border-radius: 2px;
+  background: #0c0e0f;
+  border: 1px solid #3c4347;
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.85);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].scada-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 20px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #d4a64a 0%, #9b7328 50%, #5b4316 100%);
+  border: 1px solid #0e0f10;
+  box-shadow: inset 0 1px 0 rgba(255, 240, 196, 0.65), 0 2px 4px rgba(0, 0, 0, 0.75);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+}
+
+input[type="range"].scada-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.07);
+  filter: brightness(1.12);
+}
+
+input[type="range"].scada-slider::-moz-range-thumb {
+  width: 14px;
+  height: 20px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #d4a64a 0%, #9b7328 50%, #5b4316 100%);
+  border: 1px solid #0e0f10;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.75);
+}
+
+.scada-input {
+  background-color: #0e1213;
+  border: 1px solid #3d4549;
+  color: #efe9d6;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  border-radius: 2px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.65);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.scada-input:focus {
+  outline: none;
+  border-color: #d4a64a;
+  box-shadow: 0 0 0 2px rgba(212, 166, 74, 0.25), inset 0 1px 3px rgba(0, 0, 0, 0.65);
+}
+
+.scada-input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #121618;
+}
+::-webkit-scrollbar-thumb {
+  background: #3d4549;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #576166;
+}
+
+/* Dedicated print-to-PDF light-paper engineering report */
+.print-only-report {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+    color-scheme: light !important;
+    font-size: 9.5pt;
+    line-height: 1.38;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-report {
+    display: block !important;
+    color: #0f172a !important;
+    background: #ffffff !important;
+  }
+
+  .print-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+/* 3D Closed Electrical Enclosure Door Intro & Opening Animation */
+.door-stage {
+  perspective: 1850px;
+  perspective-origin: 24% 50%;
+}
+
+.door-panel {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  transition: transform 960ms cubic-bezier(0.22, 0.78, 0.22, 1), opacity 380ms ease;
+}
+
+.door-panel-closed,
+.door-panel-unlatching {
+  transform: rotateY(0deg);
+}
+
+.door-panel-opening {
+  transform: rotateY(-108deg);
+}
+
+@keyframes doorSwingShut {
+  from {
+    transform: rotateY(-108deg);
+  }
+  to {
+    transform: rotateY(0deg);
+  }
+}
+
+@keyframes doorFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.door-panel-closing {
+  animation: doorSwingShut 680ms cubic-bezier(0.32, 0, 0.2, 1) forwards;
+}
+
+.door-backdrop {
+  transition: opacity 720ms ease;
+}
+
+.door-backdrop-closing {
+  animation: doorFadeIn 520ms ease forwards;
+}
+
+.door-hinge-knuckle {
+  background: linear-gradient(90deg, #121517 0%, #5c656a 36%, #99a3a8 52%, #3a4145 78%, #161a1c 100%);
+  border: 1px solid #0b0d0e;
+  box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.door-recess-frame {
+  border: 1.5px solid #0c0e0f;
+  box-shadow:
+    inset 0 2px 10px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.03) 0%, transparent 45%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.02) 0%, rgba(0, 0, 0, 0.22) 100%);
+}
+
+@keyframes latchHintPulse {
+  0%, 100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.latch-hint-pulse {
+  animation: latchHintPulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door-panel {
+    transition: opacity 280ms ease !important;
+  }
+  .door-panel-opening {
+    transform: rotateY(0deg) !important;
+    opacity: 0 !important;
+  }
+  .door-panel-closing {
+    animation: doorFadeIn 220ms ease forwards !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Remix Rigid Flanged Coupling Analyzer",
+  "description": "Offline industrial SCADA control cabinet for reverse-engineering protected rigid flanged shaft couplings (DIN 6885-1 / ISO metric) with Tresca and von Mises analysis, live schematics, oscilloscope plots, and report exports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
