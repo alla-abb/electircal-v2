@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rigid Flanged Coupling Analyzer (Python)</title>
+    <meta name="description" content="Offline Python SCADA control cabinet for reverse-engineering protected rigid flanged shaft couplings (DIN 6885-1 / ISO metric)." />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="no-print cabinet-outer-wrap">
+      <div class="cabinet-enclosure">
+        <!-- Corner screws injected via SVG markup -->
+        <svg class="corner-bolt cb-tl" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="#0d0f10" stroke="#4f585d"/><circle cx="11" cy="11" r="7.5" fill="#6b747a" stroke="#1b1f21"/><g transform="rotate(22 11 11)"><rect x="4.2" y="9.8" width="13.6" height="2.4" rx="0.6" fill="#141718"/></g></svg>
+        <svg class="corner-bolt cb-tr" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="#0d0f10" stroke="#4f585d"/><circle cx="11" cy="11" r="7.5" fill="#6b747a" stroke="#1b1f21"/><g transform="rotate(-38 11 11)"><rect x="4.2" y="9.8" width="13.6" height="2.4" rx="0.6" fill="#141718"/></g></svg>
+        <svg class="corner-bolt cb-bl" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="#0d0f10" stroke="#4f585d"/><circle cx="11" cy="11" r="7.5" fill="#6b747a" stroke="#1b1f21"/><g transform="rotate(64 11 11)"><rect x="4.2" y="9.8" width="13.6" height="2.4" rx="0.6" fill="#141718"/></g></svg>
+        <svg class="corner-bolt cb-br" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="#0d0f10" stroke="#4f585d"/><circle cx="11" cy="11" r="7.5" fill="#6b747a" stroke="#1b1f21"/><g transform="rotate(12 11 11)"><rect x="4.2" y="9.8" width="13.6" height="2.4" rx="0.6" fill="#141718"/></g></svg>
+        <div class="cabinet-latch-side latch-top" aria-hidden="true"><div class="cabinet-latch-slot"></div></div>
+        <div class="cabinet-latch-side latch-bot" aria-hidden="true"><div class="cabinet-latch-slot"></div></div>
+
+        <div class="cabinet-gasket">
+          <!-- Engraved Brass Nameplate Header -->
+          <header class="cabinet-header">
+            <div class="vent-louvers header-vents" aria-hidden="true"><div class="vent-louver"></div><div class="vent-louver"></div><div class="vent-louver"></div><div class="vent-louver"></div></div>
+
+            <div class="nameplate-metal nameplate-header">
+              <span class="brass-rivet rivet-tl"></span><span class="brass-rivet rivet-tr"></span>
+              <span class="brass-rivet rivet-bl"></span><span class="brass-rivet rivet-br"></span>
+              <div style="padding-left:8px; min-width:0">
+                <div class="nameplate-kicker">
+                  <span id="hdr-course">MECH 304</span>
+                  <span aria-hidden="true">·</span>
+                  <span>UNIT <span id="hdr-sample">RFC-01</span></span>
+                </div>
+                <h1 class="nameplate-title">RIGID FLANGED SHAFT COUPLING ANALYZER</h1>
+                <div class="nameplate-sub">Protected Shroud · DIN 6885-1 Parallel Keys · ISO Metric Bolts · 230/400V 3Φ Control Box (Python Engine)</div>
+              </div>
+
+              <div class="header-right">
+                <button type="button" id="btn-close-door" class="btn-scada btn-header" title="Swing steel enclosure door shut">
+                  &#9641; CLOSE DOOR
+                </button>
+
+                <div class="popover-wrap" id="audio-wrap">
+                  <button type="button" id="btn-audio-toggle" class="btn-scada btn-header" aria-expanded="false">
+                    &#9835; AUDIO <span id="hdr-audio-pct" class="c-mint tabular-nums">100%</span>
+                  </button>
+                  <div id="audio-popover" class="popover-box audio-popover hidden" role="dialog" aria-label="Audio Console Settings">
+                    <span class="brass-rivet rivet-tl"></span><span class="brass-rivet rivet-tr"></span>
+                    <span class="brass-rivet rivet-bl"></span><span class="brass-rivet rivet-br"></span>
+                    <div class="row-between" style="padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid #3a4146">
+                      <div>
+                        <span class="dymo-label c-brass">AUDIO CONSOLE · SFX-400</span>
+                        <div style="font-size:10.5px;color:#b4ad99;margin-top:4px">Fine-tune Web Audio synthesizer acoustics</div>
+                      </div>
+                      <button type="button" id="btn-audio-close" class="btn-scada btn-scada-sm">&#10005;</button>
+                    </div>
+                    <div id="audio-faders" class="stack-sm"></div>
+                    <div style="margin-top:14px;padding-top:10px;border-top:1px solid #3a4146">
+                      <div class="font-mono" style="font-size:9.5px;letter-spacing:0.12em;color:#b4ad99;margin-bottom:6px">AUDITION TEST BENCH</div>
+                      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+                        <button type="button" class="btn-scada btn-scada-sm" data-audition="breaker">Breaker</button>
+                        <button type="button" class="btn-scada btn-scada-sm" data-audition="contactor">Contactor</button>
+                        <button type="button" class="btn-scada btn-scada-sm" data-audition="rotary">Rotary</button>
+                        <button type="button" class="btn-scada btn-scada-sm" data-audition="siren" style="border-color:#7f1d1d;color:#fecaca;background:#2a1010">Siren</button>
+                        <button type="button" class="btn-scada btn-scada-sm" data-audition="chime" style="border-color:#065f46;color:#a7f3d0;background:#0e221b">Chime</button>
+                        <button type="button" class="btn-scada btn-scada-sm" data-audition="degauss" style="border-color:#6e5d38;color:#f3dc97;background:#1c1a10">Degauss</button>
+                      </div>
+                    </div>
+                    <div class="row-between" style="margin-top:12px;padding-top:10px;border-top:1px solid #32383c">
+                      <button type="button" id="btn-audio-reset" class="btn-scada btn-scada-sm">Reset Defaults</button>
+                      <button type="button" id="btn-audio-done" class="btn-brass btn-scada-sm">Done</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pilot-strip">
+                  <div class="pilot-item"><div class="pilot-chrome"><div id="led-pwr" class="pilot-lens amber on lamp-breathe"></div></div><span id="lbl-pwr" class="dymo-label" style="font-size:9px">● PWR</span></div>
+                  <div class="pilot-item"><div class="pilot-chrome"><div id="led-safe" class="pilot-lens safe off"></div></div><span id="lbl-safe" class="dymo-label" style="font-size:9px">● SAFE</span></div>
+                  <div class="pilot-item"><div class="pilot-chrome"><div id="led-warn" class="pilot-lens warn off"></div></div><span id="lbl-warn" class="dymo-label" style="font-size:9px">▲ WARN</span></div>
+                  <div class="pilot-item"><div class="pilot-chrome"><div id="led-fault" class="pilot-lens fault off"></div></div><span id="lbl-fault" class="dymo-label" style="font-size:9px">✖ FAULT</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="vent-louvers header-vents" aria-hidden="true"><div class="vent-louver"></div><div class="vent-louver"></div><div class="vent-louver"></div><div class="vent-louver"></div></div>
+          </header>
+
+          <!-- Switchgear & Action Bar -->
+          <div class="panel-plate switchgear-bar">
+            <div class="switchgear-left">
+              <button type="button" id="btn-breaker" class="breaker-btn" aria-pressed="true" title="Toggle main cabinet power breaker">
+                <div class="hazard-stripe" style="padding:2px;border-radius:2px">
+                  <div class="breaker-body">
+                    <span id="brk-i" class="font-mono c-safe" style="font-size:8.5px;font-weight:700">I · ON</span>
+                    <div class="breaker-slot"><div id="brk-handle" class="breaker-handle on"></div></div>
+                    <span id="brk-0" class="font-mono c-slate" style="font-size:8.5px;font-weight:700">0 · OFF</span>
+                  </div>
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:flex-start;line-height:1.2">
+                  <span class="dymo-label" style="margin-bottom:4px;font-size:8.5px">MAIN BREAKER</span>
+                  <span id="brk-status" class="font-mono c-safe" style="font-size:11px;font-weight:700">ENERGIZED (ON)</span>
+                  <span id="brk-sub" class="font-mono c-slate" style="font-size:9px;margin-top:2px">230/400V · 3Φ</span>
+                </div>
+              </button>
+
+              <div class="motor-station">
+                <button type="button" id="btn-start" class="pb-btn" title="Start motor drive">
+                  <span class="pilot-chrome pb-ring"><span id="cap-start" class="pb-cap start latched">I</span></span>
+                  <span class="font-mono c-safe" style="font-size:8.5px;font-weight:700">START</span>
+                </button>
+                <button type="button" id="btn-stop" class="pb-btn" title="Stop motor drive">
+                  <span class="pilot-chrome pb-ring"><span id="cap-stop" class="pb-cap stop">0</span></span>
+                  <span class="font-mono c-fault" style="font-size:8.5px;font-weight:700">STOP</span>
+                </button>
+                <button type="button" id="btn-dol" class="pb-btn" title="Inject Direct-On-Line start surge">
+                  <span class="pilot-chrome pb-ring"><span id="cap-dol" class="pb-cap dol">⚡</span></span>
+                  <span id="lbl-dol" class="font-mono c-warn" style="font-size:8.5px;font-weight:700">INJECT</span>
+                </button>
+                <div class="station-meta">
+                  <span class="dymo-label" style="font-size:8px;margin-bottom:4px">MOTOR CTRL</span>
+                  <span id="motor-ctrl-status" class="font-mono c-safe" style="font-size:10.5px;font-weight:700">RUN · LATCH</span>
+                  <span id="motor-ctrl-sub" class="font-mono c-slate" style="font-size:8.5px;margin-top:2px">Contactor KM1</span>
+                </div>
+              </div>
+
+              <div class="switchgear-divider"></div>
+
+              <label style="display:flex;flex-direction:column;gap:4px">
+                <span class="dymo-label" style="font-size:8.5px;align-self:flex-start">PRESET BENCH</span>
+                <select id="preset-select" class="scada-input" style="padding:6px 10px;max-width:270px"></select>
+              </label>
+            </div>
+
+            <div class="switchgear-right">
+              <div class="popover-wrap" id="save-wrap">
+                <button type="button" id="btn-save-toggle" class="btn-scada">&#128278; Save Run</button>
+                <form id="save-popover" class="popover-box save-popover hidden">
+                  <label class="font-mono" style="font-size:10px;color:#e5dec8">Run Label for Comparison</label>
+                  <input type="text" id="save-label-input" class="scada-input" placeholder="Lab Run #1" style="padding:6px 8px;font-family:var(--font-body)" />
+                  <div style="display:flex;justify-content:flex-end;gap:6px">
+                    <button type="button" id="btn-save-cancel" class="btn-scada btn-scada-sm">Cancel</button>
+                    <button type="submit" class="btn-brass btn-scada-sm">Save Snapshot</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="popover-wrap" id="export-wrap">
+                <button type="button" id="btn-export-toggle" class="btn-scada c-brass">&#8681; Export</button>
+                <div id="export-popover" class="popover-box export-popover hidden">
+                  <button type="button" id="btn-export-csv" class="btn-menu-item">&#128196; Export CSV Report</button>
+                  <button type="button" id="btn-export-json" class="btn-menu-item">&#123;&#125; Export JSON Backup</button>
+                  <button type="button" id="btn-import-json" class="btn-menu-item btn-menu-sep">&#8679; Import JSON Backup</button>
+                  <button type="button" id="btn-browser-print" class="btn-menu-item">&#128424; Browser Print Dialog</button>
+                </div>
+                <input type="file" id="json-file-input" accept=".json,application/json" class="hidden" />
+              </div>
+
+              <button type="button" id="btn-export-pdf" class="btn-brass">&#128195; Print PDF</button>
+            </div>
+          </div>
+
+          <!-- Overload Fault Interlock Banner -->
+          <div id="fault-banner" class="hazard-stripe hazard-stripe-active fault-banner hidden">
+            <div class="fault-banner-inner">
+              <span id="fault-banner-text"><strong>FAULT INTERLOCK:</strong> Critical checks failed.</span>
+              <button type="button" id="btn-fault-autosize" class="btn-scada btn-danger btn-scada-sm">Auto-Size to Safe Spec</button>
+            </div>
+          </div>
+
+          <!-- Main Console Grid -->
+          <div class="console-grid">
+            <aside class="panel-plate control-rack" id="control-rack"></aside>
+
+            <main class="main-col">
+              <!-- 3 Analog Dial Gauges -->
+              <div class="grid-1-sm-3" id="analog-gauges"></div>
+              <!-- 5 VFD Digital Readouts -->
+              <div class="lcd-grid" id="lcd-strip"></div>
+              <!-- Dual Live CRT Schematics -->
+              <div class="crt-grid">
+                <div class="crt-bezel">
+                  <div class="crt-head">
+                    <span>CAD-400 · SECTION A-A CRT</span>
+                    <span id="crt-sec-state" class="c-mint">● LIVE</span>
+                  </div>
+                  <div id="crt-sec-screen" class="crt-screen-overlay crt-screen-active">
+                    <div id="crt-sec-bar" class="crt-refresh-bar"></div>
+                    <div id="svg-cross-section"></div>
+                  </div>
+                </div>
+                <div class="crt-bezel">
+                  <div class="crt-head">
+                    <span>CAD-400 · END VIEW CRT</span>
+                    <span id="crt-end-state" class="c-mint">● LIVE</span>
+                  </div>
+                  <div id="crt-end-screen" class="crt-screen-overlay crt-screen-active">
+                    <div id="crt-end-bar" class="crt-refresh-bar"></div>
+                    <div id="svg-end-view"></div>
+                  </div>
+                </div>
+              </div>
+            </main>
+          </div>
+
+          <!-- Lower 9-Tab Diagnostic Drawer -->
+          <section class="panel-plate drawer-section">
+            <div class="drawer-tabs" id="drawer-tabs"></div>
+            <div class="drawer-body" id="drawer-body"></div>
+          </section>
+
+          <footer class="cabinet-footer">
+            <div class="row-wrap">
+              <span id="ftr-group" class="dymo-label">Group 01</span>
+              <span id="ftr-univ">Department of Mechanical Engineering</span>
+            </div>
+            <div class="row-wrap">
+              <span>Offline Python 3 Server · JSON Persistence</span>
+              <div class="vent-louvers" style="width:64px" aria-hidden="true"><div class="vent-louver"></div><div class="vent-louver"></div></div>
+            </div>
+          </footer>
+        </div>
+
+        <div id="toast" class="toast-msg hidden" role="status"></div>
+      </div>
+    </div>
+
+    <!-- 3D Closed Steel Enclosure Door Intro -->
+    <div id="door-overlay" class="no-print door-stage" aria-label="Closed electrical enclosure door">
+      <div id="door-backdrop" class="door-backdrop"></div>
+      <div class="door-frame-anchor">
+        <div class="door-hinge-col" aria-hidden="true">
+          <div><div class="door-hinge-knuckle" style="height:28px;margin-bottom:2px"></div><div class="door-hinge-knuckle" style="height:20px;margin-bottom:2px"></div><div class="door-hinge-knuckle" style="height:28px"></div></div>
+          <div><div class="door-hinge-knuckle" style="height:28px;margin-bottom:2px"></div><div class="door-hinge-knuckle" style="height:20px;margin-bottom:2px"></div><div class="door-hinge-knuckle" style="height:28px"></div></div>
+          <div><div class="door-hinge-knuckle" style="height:28px;margin-bottom:2px"></div><div class="door-hinge-knuckle" style="height:20px;margin-bottom:2px"></div><div class="door-hinge-knuckle" style="height:28px"></div></div>
+        </div>
+        <div id="door-panel" class="door-panel door-panel-closed cabinet-enclosure">
+          <svg class="corner-bolt cb-tl" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="#0d0f10" stroke="#4f585d"/><circle cx="11" cy="11" r="7.5" fill="#6b747a"/><g transform="rotate(18 11 11)"><rect x="4.2" y="9.8" width="13.6" height="2.4" rx="0.6" fill="#141718"/></g></svg>
+          <svg class="corner-bolt cb-tr" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="#0d0f10" stroke="#4f585d"/><circle cx="11" cy="11" r="7.5" fill="#6b747a"/><g transform="rotate(-42 11 11)"><rect x="4.2" y="9.8" width="13.6" height="2.4" rx="0.6" fill="#141718"/></g></svg>
+          <svg class="corner-bolt cb-bl" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="#0d0f10" stroke="#4f585d"/><circle cx="11" cy="11" r="7.5" fill="#6b747a"/><g transform="rotate(68 11 11)"><rect x="4.2" y="9.8" width="13.6" height="2.4" rx="0.6" fill="#141718"/></g></svg>
+          <svg class="corner-bolt cb-br" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="#0d0f10" stroke="#4f585d"/><circle cx="11" cy="11" r="7.5" fill="#6b747a"/><g transform="rotate(-15 11 11)"><rect x="4.2" y="9.8" width="13.6" height="2.4" rx="0.6" fill="#141718"/></g></svg>
+          <div class="door-recess-frame">
+            <div class="row-between">
+              <div class="vent-louvers" style="width:128px"><div class="vent-louver"></div><div class="vent-louver"></div><div class="vent-louver"></div><div class="vent-louver"></div><div class="vent-louver"></div></div>
+              <div class="font-mono" style="text-align:right;font-size:11px;color:#9ea397">
+                <div><span id="door-group">Group 01</span> · IP54 ENCLOSURE</div>
+                <div style="color:#c5a86a">UNIT <span id="door-sample">RFC-01</span></div>
+              </div>
+              <div class="vent-louvers header-vents" style="width:128px"><div class="vent-louver"></div><div class="vent-louver"></div><div class="vent-louver"></div><div class="vent-louver"></div><div class="vent-louver"></div></div>
+            </div>
+            <div class="door-center">
+              <div class="door-nameplate-wrap">
+                <div class="nameplate-metal door-nameplate">
+                  <span class="brass-rivet rivet-tl"></span><span class="brass-rivet rivet-tr"></span>
+                  <span class="brass-rivet rivet-bl"></span><span class="brass-rivet rivet-br"></span>
+                  <div id="door-course" class="font-mono" style="font-size:11.5px;letter-spacing:0.14em;color:#c5a86a">MECH 304</div>
+                  <h1 class="font-display" style="font-size:clamp(24px,4vw,38px);letter-spacing:0.06em;color:#f3ebd1;margin:8px 0 0;line-height:1.12">Rigid Flanged Shaft Coupling Analyzer</h1>
+                  <div class="font-mono" style="font-size:11px;color:#b4ad99;margin-top:12px">DIN 6885-1 Parallel Keys · ISO Metric Bolts · P31 CRT Bench · Python 3 Backend</div>
+                </div>
+                <div class="hazard-stripe" style="padding:2px;border-radius:3px;width:100%;max-width:410px;box-shadow:0 6px 18px rgba(0,0,0,0.6)">
+                  <div style="background:#181610;padding:10px 16px;text-align:center;font-family:var(--font-mono)">
+                    <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;color:#fbbf24">CAUTION · 230/400V 3Φ CONTROL BOX</div>
+                    <div style="font-size:10px;color:#d5ceb8;margin-top:2px">Turn the right-edge brass latch to open panel</div>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+                <button type="button" id="btn-unlatch-door" class="door-latch-btn" aria-label="Turn quarter-turn brass latch to open enclosure">
+                  <span class="brass-rivet rivet-tl"></span><span class="brass-rivet rivet-tr"></span>
+                  <span class="brass-rivet rivet-bl"></span><span class="brass-rivet rivet-br"></span>
+                  <span id="latch-top-lbl" class="font-mono" style="font-size:8.5px;font-weight:700;letter-spacing:0.14em;color:#c5a86a">LOCKED</span>
+                  <span class="door-latch-esc"><span class="door-latch-socket"><span id="latch-bar" class="door-latch-bar"></span></span></span>
+                  <span id="latch-bot-lbl" class="font-mono" style="font-size:8.5px;font-weight:700;letter-spacing:0.12em;color:#ece6d5">1/4 TURN</span>
+                </button>
+                <span id="latch-hint" class="dymo-label latch-hint-pulse c-brass">CLICK LATCH TO OPEN</span>
+              </div>
+            </div>
+            <div class="row-between">
+              <div class="vent-louvers" style="width:128px"><div class="vent-louver"></div><div class="vent-louver"></div><div class="vent-louver"></div><div class="vent-louver"></div><div class="vent-louver"></div></div>
+              <div class="font-mono" style="font-size:10.5px;color:#969a8f"><span id="door-univ">University</span> · Offline Electromechanical Bench</div>
+              <div class="vent-louvers header-vents" style="width:128px"><div class="vent-louver"></div><div class="vent-louver"></div><div class="vent-louver"></div><div class="vent-louver"></div><div class="vent-louver"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dedicated Light-Paper Academic Print Report -->
+    <div id="print-report" class="print-only-report"></div>
+
+    <script src="/static/sfx.js"></script>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
